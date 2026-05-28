@@ -1,0 +1,547 @@
+with open('/mnt/agents/output/themparaduwa.html', 'w', encoding='utf-8') as f:
+    f.write("""<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>තෙම්පරාදුව (Themparaduwa) - Sri Lankan Homemade Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #C41E3A;
+            --dark-red: #8B0000;
+            --black: #0a0a0a;
+            --dark-black: #000000;
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8860B;
+            --white: #ffffff;
+            --off-white: #f8f5f0;
+            --cream: #FFF8DC;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold), var(--dark-red)); border-radius: 4px; }
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 15px 0;
+            transition: all 0.4s ease; background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5); padding: 10px 0;
+        }
+        .nav-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 30px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 800;
+            color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .logo i { font-size: 1.5rem; color: var(--primary-red); }
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a {
+            color: var(--white); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+            position: relative; padding: 5px 0; transition: color 0.3s ease; letter-spacing: 0.5px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--primary-red)); transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-order-btn {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: var(--white) !important; padding: 10px 25px !important; border-radius: 50px;
+            font-weight: 600 !important; border: 2px solid transparent; transition: all 0.3s ease !important;
+        }
+        .nav-order-btn:hover {
+            background: transparent !important; border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .nav-order-btn::after { display: none !important; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+        }
+        .hero-bg-pattern {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        .hero-content { text-align: center; z-index: 2; padding: 0 20px; max-width: 900px; }
+        .hero-badge {
+            display: inline-block; padding: 8px 25px; background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold); border-radius: 50px; color: var(--gold);
+            font-size: 0.85rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 30px; animation: fadeInDown 1s ease;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 900;
+            color: var(--gold); margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3), 0 4px 10px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease 0.2s both; letter-spacing: 2px;
+        }
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--white); font-weight: 400;
+            margin-bottom: 20px; animation: fadeInUp 1s ease 0.4s both;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-tagline {
+            font-size: clamp(1rem, 2vw, 1.3rem); color: rgba(255,255,255,0.7);
+            margin-bottom: 40px; animation: fadeInUp 1s ease 0.6s both; font-style: italic;
+        }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.8s both; }
+        .btn {
+            padding: 16px 40px; border-radius: 50px; font-size: 1rem; font-weight: 600;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            transition: all 0.4s ease; cursor: pointer; border: none; font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: var(--white); box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(196, 30, 58, 0.6); }
+        .btn-secondary {
+            background: transparent; color: var(--gold); border: 2px solid var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        .btn-secondary:hover {
+            background: var(--gold); color: var(--black); transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .hero-food-images { position: absolute; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+        .floating-food { position: absolute; border-radius: 20px; opacity: 0.15; filter: blur(2px); animation: floatFood 15s ease-in-out infinite; }
+        .floating-food:nth-child(1) { width: 200px; height: 200px; top: 10%; left: 5%; background: linear-gradient(135deg, var(--primary-red), var(--dark-red)); animation-delay: 0s; }
+        .floating-food:nth-child(2) { width: 150px; height: 150px; top: 60%; right: 10%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); animation-delay: -5s; }
+        .floating-food:nth-child(3) { width: 120px; height: 120px; bottom: 20%; left: 15%; background: linear-gradient(135deg, var(--dark-red), var(--black)); animation-delay: -10s; }
+        @keyframes floatFood { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        .section { padding: 100px 20px; position: relative; }
+        .section-container { max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-label { display: inline-block; padding: 6px 20px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold); border-radius: 50px; color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; color: var(--gold); margin-bottom: 15px; }
+        .section-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; }
+        .divider { width: 80px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--primary-red)); margin: 20px auto; border-radius: 2px; }
+        .about { background: linear-gradient(180deg, var(--black) 0%, #0f0f0f 100%); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .about-image img { width: 100%; height: 500px; object-fit: cover; transition: transform 0.5s ease; }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-image::before { content: ''; position: absolute; top: -10px; left: -10px; right: 10px; bottom: 10px; border: 2px solid var(--gold); border-radius: 20px; z-index: -1; }
+        .about-content h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+        .about-content p { color: rgba(255,255,255,0.8); margin-bottom: 20px; font-size: 1.05rem; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .feature-item { display: flex; align-items: flex-start; gap: 15px; }
+        .feature-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-red), var(--dark-red)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--gold); flex-shrink: 0; }
+        .feature-text h4 { color: var(--white); font-size: 1rem; margin-bottom: 5px; }
+        .feature-text p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0; }
+        .menu { background: linear-gradient(180deg, #0f0f0f 0%, var(--black) 100%); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+        .menu-card { background: linear-gradient(145deg, #151515, #0a0a0a); border-radius: 20px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.1); transition: all 0.4s ease; position: relative; }
+        .menu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(196, 30, 58, 0.05), rgba(212, 175, 55, 0.05)); opacity: 0; transition: opacity 0.4s ease; }
+        .menu-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(212, 175, 55, 0.1); }
+        .menu-card:hover::before { opacity: 1; }
+        .menu-card-image { width: 100%; height: 220px; background: linear-gradient(135deg, #1a1a1a, #0f0f0f); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .menu-card-image i { font-size: 4rem; color: rgba(212, 175, 55, 0.3); transition: all 0.4s ease; }
+        .menu-card:hover .menu-card-image i { color: var(--gold); transform: scale(1.1); }
+        .menu-card-badge { position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, var(--primary-red), var(--dark-red)); color: var(--white); padding: 5px 15px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+        .menu-card-content { padding: 25px; position: relative; z-index: 1; }
+        .menu-card-title { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+        .menu-card-desc { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 15px; }
+        .menu-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .menu-card-price { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+        .menu-card-price span { font-size: 0.9rem; color: rgba(255,255,255,0.5); }
+        .menu-card-btn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border: none; color: var(--black); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .menu-card-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+        .catering { background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(0,0,0,0.9)); position: relative; overflow: hidden; }
+        .catering::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%); }
+        .catering-content { text-align: center; position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .catering-icon { width: 100px; height: 100px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 2.5rem; color: var(--black); box-shadow: 0 0 40px rgba(212, 175, 55, 0.3); animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .catering-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--gold); margin-bottom: 20px; }
+        .catering-text { font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--white); line-height: 1.8; margin-bottom: 40px; }
+        .catering-features { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+        .catering-feature { text-align: center; }
+        .catering-feature i { font-size: 2rem; color: var(--gold); margin-bottom: 10px; display: block; }
+        .catering-feature span { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+        .gallery { background: var(--black); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 15px; }
+        .gallery-item { position: relative; border-radius: 15px; overflow: hidden; cursor: pointer; transition: all 0.4s ease; }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-row: span 2; }
+        .gallery-item:nth-child(5) { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s ease; }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-item-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; z-index: 2; transform: translateY(20px); opacity: 0; transition: all 0.4s ease; }
+        .gallery-item:hover .gallery-item-overlay { transform: translateY(0); opacity: 1; }
+        .gallery-item-title { color: var(--gold); font-weight: 700; font-size: 1.1rem; }
+        .order-form { background: linear-gradient(180deg, var(--black) 0%, #0a0a0a 100%); }
+        .form-container { max-width: 700px; margin: 0 auto; background: linear-gradient(145deg, #151515, #0a0a0a); border-radius: 25px; padding: 50px; border: 1px solid rgba(212, 175, 55, 0.15); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; color: var(--gold); font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; }
+        .form-input { width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.05); border: 2px solid rgba(212, 175, 55, 0.2); border-radius: 12px; color: var(--white); font-size: 1rem; font-family: inherit; transition: all 0.3s ease; }
+        .form-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.1); background: rgba(255,255,255,0.08); }
+        .form-input::placeholder { color: rgba(255,255,255,0.3); }
+        textarea.form-input { min-height: 150px; resize: vertical; }
+        .form-submit { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--primary-red), var(--dark-red)); color: var(--white); border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.4s ease; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4); }
+        .contact { background: linear-gradient(180deg, #0a0a0a 0%, var(--black) 100%); }
+        .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .contact-card { background: linear-gradient(145deg, #151515, #0a0a0a); border-radius: 20px; padding: 40px 30px; text-align: center; border: 1px solid rgba(212, 175, 55, 0.1); transition: all 0.4s ease; text-decoration: none; color: inherit; display: block; }
+        .contact-card:hover { border-color: rgba(212, 175, 55, 0.3); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .contact-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-red), var(--dark-red)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; color: var(--gold); transition: all 0.4s ease; }
+        .contact-card:hover .contact-icon { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); transform: rotateY(360deg); }
+        .contact-card h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 10px; }
+        .contact-card p { color: rgba(255,255,255,0.7); font-size: 1rem; }
+        .footer { background: var(--dark-black); padding: 60px 20px 30px; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 15px; }
+        .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.8; }
+        .footer-links h4 { color: var(--gold); font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s ease; font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-social { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 175, 55, 0.2); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; transition: all 0.3s ease; text-decoration: none; }
+        .social-icon:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+        .footer-bottom span { color: var(--gold); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: linear-gradient(135deg, #25D366, #128C7E); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.8rem; text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); z-index: 999; transition: all 0.3s ease; animation: whatsappPulse 2s ease-in-out infinite; }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6); }
+        @keyframes whatsappPulse { 0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); } 50% { box-shadow: 0 10px 40px rgba(37, 211, 102, 0.7); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { order: -1; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+            .gallery-item:nth-child(4) { grid-row: span 1; }
+            .gallery-item:nth-child(5) { grid-column: span 2; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(10, 10, 10, 0.98); flex-direction: column; padding: 20px; gap: 20px; backdrop-filter: blur(20px); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+            .about-features { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1), .gallery-item:nth-child(4), .gallery-item:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .form-container { padding: 30px 20px; }
+            .catering-features { flex-direction: column; gap: 25px; }
+        }
+        @media (max-width: 480px) {
+            .section { padding: 60px 15px; }
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo"><i class="fas fa-utensils"></i> තෙම්පරාදුව</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">මුල් පිටුව</a></li>
+            <li><a href="#about">අපි ගැන</a></li>
+            <li><a href="#menu">මෙනුව</a></li>
+            <li><a href="#catering">කේටරිං</a></li>
+            <li><a href="#gallery">ගැලරිය</a></li>
+            <li><a href="#order">ඕඩර් කරන්න</a></li>
+            <li><a href="#contact">සම්බන්ධ වන්න</a></li>
+            <li><a href="https://wa.me/94725018517" class="nav-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp ඕඩර්</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-food-images">
+        <div class="floating-food"></div>
+        <div class="floating-food"></div>
+        <div class="floating-food"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star"></i> Premium Homemade Sri Lankan Food</div>
+        <h1 class="hero-title">තෙම්පරාදුව</h1>
+        <p class="hero-subtitle">Themparaduwa</p>
+        <p class="hero-tagline">\"රසට කන්න ආස ඔබ වෙනුවෙන්ම\"</p>
+        <div class="hero-buttons">
+            <a href="https://wa.me/94725018517" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp ඕඩර්</a>
+            <a href="tel:0725018517" class="btn btn-secondary"><i class="fas fa-phone"></i> අමතන්න</a>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <span class="section-label">About Us</span>
+            <h2 class="section-title">අපි ගැන</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&h=600&fit=crop" alt="Sri Lankan Food">
+            </div>
+            <div class="about-content reveal">
+                <h3>ශ්‍රී ලාංකික ගෘහස්ථ ආහාර ව්‍යාපාරය</h3>
+                <p>තෙම්පරාදුව යනු ශ්‍රී ලාංකික සම්ප්‍රදායික රසවත් ආහාර ඔබගේ දොරටුවටම ගෙන එන ගෘහස්ථ ආහාර ව්‍යාපාරයකි. අපි විශ්වාස කරන්නේ පිරිසිදු, රසවත් සහ උසස් තත්ත්වයේ ආහාර සැපයීමෙනි.</p>
+                <p>අපගේ සියලුම ආහාර පිසීමේදී භාවිතා කරන්නේ නවීන සනීපාරක්ෂක ක්‍රමවේද සහ උසස්ම තත්ත්වයේ අමුද්‍රව්‍ය පමණි. ඔබගේ පවුලේ සැමරුම්, උත්සව සහ විශේෂ අවස්ථා සඳහා අපගේ ආහාර සේවාව ඔබට ලබා ගත හැකිය.</p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="feature-text"><h4>පිරිසිදු ආහාර</h4><p>Clean & Hygienic</p></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                        <div class="feature-text"><h4>රසවත් ආහාර</h4><p>Tasty & Delicious</p></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-award"></i></div>
+                        <div class="feature-text"><h4>උසස් තත්ත්වය</h4><p>Premium Quality</p></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="feature-text"><h4>සියලු උත්සව</h4><p>All Events</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section menu" id="menu">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <span class="section-label">Our Menu</span>
+            <h2 class="section-title">අපගේ මෙනුව</h2>
+            <p class="section-subtitle">රසවත් ශ්‍රී ලාංකික ආහාර විවිධත්වයක්</p>
+            <div class="divider"></div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-pepper-hot"></i><span class="menu-card-badge">Hot</span></div><div class="menu-card-content"><h3 class="menu-card-title">කූනිස්සෝ චිලි පෙස්ටි</h3><p class="menu-card-desc">Kunisso Chilli Pasty</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-pepper-hot"></i><span class="menu-card-badge">Hot</span></div><div class="menu-card-content"><h3 class="menu-card-title">කෙසෙල් මුව චිලි පෙස්ටි</h3><p class="menu-card-desc">Kesel Muwa Chilli Pasty</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-pepper-hot"></i><span class="menu-card-badge">Hot</span></div><div class="menu-card-content"><h3 class="menu-card-title">උම්බලකඩ චිලි පෙස්ටි</h3><p class="menu-card-desc">Umbalakada Chilli Pasty</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-lemon"></i></div><div class="menu-card-content"><h3 class="menu-card-title">ලුනු දෙහි</h3><p class="menu-card-desc">Lunu Dehi</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-fish"></i></div><div class="menu-card-content"><h3 class="menu-card-title">මාළු කට්ලට්</h3><p class="menu-card-desc">Fish Cutlet</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-carrot"></i></div><div class="menu-card-content"><h3 class="menu-card-title">එළවළු කට්ලට්</h3><p class="menu-card-desc">Vegetable Cutlet</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-cheese"></i><span class="menu-card-badge">Popular</span></div><div class="menu-card-content"><h3 class="menu-card-title">චීස් කට්ලට්</h3><p class="menu-card-desc">Cheese Cutlet</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-fish"></i></div><div class="menu-card-content"><h3 class="menu-card-title">මාළු රෝල්ස්</h3><p class="menu-card-desc">Fish Rolls</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-drumstick-bite"></i><span class="menu-card-badge">Popular</span></div><div class="menu-card-content"><h3 class="menu-card-title">චිකන් රෝල්ස්</h3><p class="menu-card-desc">Chicken Rolls</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-leaf"></i></div><div class="menu-card-content"><h3 class="menu-card-title">එළවළු රෝල්ස්</h3><p class="menu-card-desc">Vegetable Rolls</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-drumstick-bite"></i><span class="menu-card-badge">Best Seller</span></div><div class="menu-card-content"><h3 class="menu-card-title">චීස් චිකන් රෝල්ස්</h3><p class="menu-card-desc">Cheese Chicken Rolls</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-bread-slice"></i></div><div class="menu-card-content"><h3 class="menu-card-title">ටූනා සැන්විච්</h3><p class="menu-card-desc">Tuna Sandwich</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-bread-slice"></i></div><div class="menu-card-content"><h3 class="menu-card-title">චිකන් සැන්විච්</h3><p class="menu-card-desc">Chicken Sandwich</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+            <div class="menu-card reveal"><div class="menu-card-image"><i class="fas fa-bread-slice"></i><span class="menu-card-badge">Popular</span></div><div class="menu-card-content"><h3 class="menu-card-title">චිකන් චීස් සැන්විච්</h3><p class="menu-card-desc">Chicken Cheese Sandwich</p><div class="menu-card-footer"><div class="menu-card-price"><span>Rs.</span> ___</div><button class="menu-card-btn"><i class="fas fa-plus"></i></button></div></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section catering" id="catering">
+    <div class="section-container">
+        <div class="catering-content reveal">
+            <div class="catering-icon"><i class="fas fa-utensils"></i></div>
+            <span class="section-label">Catering Service</span>
+            <h2 class="catering-title">කේටරිං සේවාව</h2>
+            <p class="catering-text">\"සියළුම උත්සව අවස්ථාවන් සඳහා කෑම ඔඩර් බාර ගනු ලැබේ\"</p>
+            <p style="color: rgba(255,255,255,0.6); font-size: 1.1rem; margin-bottom: 30px;">We accept food orders for all your special occasions and celebrations</p>
+            <a href="https://wa.me/94725018517" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> ඕඩර් කරන්න</a>
+            <div class="catering-features">
+                <div class="catering-feature"><i class="fas fa-birthday-cake"></i><span>උපන්දින උත්සව</span></div>
+                <div class="catering-feature"><i class="fas fa-ring"></i><span>විවාහ උත්සව</span></div>
+                <div class="catering-feature"><i class="fas fa-users"></i><span>පවුල් රැස්වීම්</span></div>
+                <div class="catering-feature"><i class="fas fa-building"></i><span>කාර්යාල උත්සව</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section gallery" id="gallery">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <span class="section-label">Gallery</span>
+            <h2 class="section-title">අපගේ ගැලරිය</h2>
+            <p class="section-subtitle">රසවත් මොහොතුන්</p>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&h=800&fit=crop" alt="Sri Lankan Food"><div class="gallery-item-overlay"><span class="gallery-item-title">ශ්‍රී ලාංකික රසවත් ආහාර</span></div></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&h=400&fit=crop" alt="Spicy Food"><div class="gallery-item-overlay"><span class="gallery-item-title">චිලි පෙස්ටි</span></div></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&h=400&fit=crop" alt="Cutlets"><div class="gallery-item-overlay"><span class="gallery-item-title">කට්ලට්</span></div></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=800&fit=crop" alt="Rolls"><div class="gallery-item-overlay"><span class="gallery-item-title">රෝල්ස්</span></div></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&h=400&fit=crop" alt="Sandwich"><div class="gallery-item-overlay"><span class="gallery-item-title">සැන්විච්</span></div></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop" alt="Food Plating"><div class="gallery-item-overlay"><span class="gallery-item-title">ආහාර පිරිනැමීම</span></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section order-form" id="order">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <span class="section-label">Online Order</span>
+            <h2 class="section-title">ඔන්ලයින් ඕඩර්</h2>
+            <p class="section-subtitle">ඔබගේ ඕඩර් තොරතුරු ඇතුළත් කරන්න</p>
+            <div class="divider"></div>
+        </div>
+        <div class="form-container reveal">
+            <form id="orderForm">
+                <div class="form-group"><label class="form-label"><i class="fas fa-user"></i> නම / Name</label><input type="text" class="form-input" placeholder="ඔබගේ නම ඇතුළත් කරන්න" required></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-phone"></i> දුරකථන අංකය / Phone Number</label><input type="tel" class="form-input" placeholder="උදා: 0725018517" required></div>
+                <div class="form-group"><label class="form-label"><i class="fas fa-shopping-cart"></i> ඕඩර් විස්තර / Order Details</label><textarea class="form-input" placeholder="ඔබට අවශ්‍ය ආහාර වර්ග සහ ප්‍රමාණය ඇතුළත් කරන්න..." required></textarea></div>
+                <button type="submit" class="form-submit"><i class="fab fa-whatsapp"></i> WhatsApp ඕඩර් යවන්න</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <span class="section-label">Contact Us</span>
+            <h2 class="section-title">සම්බන්ධ වන්න</h2>
+            <p class="section-subtitle">අප හා සම්බන්ධ වීමට</p>
+            <div class="divider"></div>
+        </div>
+        <div class="contact-grid">
+            <a href="tel:0725018517" class="contact-card reveal"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><h3>දුරකථන අංකය</h3><p>072 501 8517</p></a>
+            <a href="https://wa.me/94725018517" class="contact-card reveal" target="_blank"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><h3>WhatsApp</h3><p>072 501 8517</p></a>
+            <a href="https://www.facebook.com/profile.php?id=61590598074743" class="contact-card reveal" target="_blank"><div class="contact-icon"><i class="fab fa-facebook-f"></i></div><h3>Facebook</h3><p>Themparaduwa</p></a>
+            <div class="contact-card reveal"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><h3>ස්ථානය</h3><p>Online Service</p></div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h3><i class="fas fa-utensils"></i> තෙම්පරාදුව</h3>
+            <p>ශ්‍රී ලාංකික ගෘහස්ථ රසවත් ආහාර ව්‍යාපාරය. පිරිසිදු, රසවත්, උසස් තත්ත්වයේ ආහාර ඔබගේ දොරටුවටම.</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=61590598074743" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/94725018517" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="tel:0725018517" class="social-icon"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Links</h4>
+            <ul>
+                <li><a href="#home">මුල් පිටුව</a></li>
+                <li><a href="#about">අපි ගැන</a></li>
+                <li><a href="#menu">මෙනුව</a></li>
+                <li><a href="#order">ඕඩර් කරන්න</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#catering">කේටරිං</a></li>
+                <li><a href="#gallery">ගැලරිය</a></li>
+                <li><a href="#contact">සම්බන්ධ වන්න</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="tel:0725018517">072 501 8517</a></li>
+                <li><a href="https://wa.me/94725018517" target="_blank">WhatsApp</a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=61590598074743" target="_blank">Facebook</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p> 2025 <span>තෙම්පරාදුව (Themparaduwa)</span>. All Rights Reserved. | හදවතින් පිසූ රසවත් ආහාර</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/94725018517" class="whatsapp-float" target="_blank" title="WhatsApp ඕඩර්">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) { navbar.classList.add('scrolled'); }
+        else { navbar.classList.remove('scrolled'); }
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileMenuBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => { navLinks.classList.remove('active'); });
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('active'); }
+        });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Order form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = this.querySelector('input[type="text"]').value;
+        const phone = this.querySelector('input[type="tel"]').value;
+        const details = this.querySelector('textarea').value;
+        const message = `New Order from Themparaduwa Website:%0A%0AName: ${name}%0APhone: ${phone}%0AOrder Details: ${details}`;
+        window.open(`https://wa.me/94725018517?text=${message}`, '_blank');
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+</script>
+
+</body>
+</html>""")
+print('Website saved successfully!') 
+</invoke>
